@@ -1,8 +1,8 @@
 class Wlang < Formula
   desc "Compiler for W, an indentation-based language that compiles to C"
   homepage "https://github.com/moneyrudh/w-lang"
-  url "https://github.com/moneyrudh/w-lang/archive/refs/tags/v0.2.0.tar.gz"
-  sha256 "9b06a80330c3a1e92e8aaaba0a5c1fa9eb7d95a1df319eefb28a60fffb9156a8"
+  url "https://github.com/moneyrudh/w-lang/archive/refs/tags/v0.3.0.tar.gz"
+  sha256 "e02ecf9476c14c42743bbebfbd8497e70516dd56ea4977d10ab80ff66b4d7763"
   license "MIT"
   head "https://github.com/moneyrudh/w-lang.git", branch: "develop"
 
@@ -32,5 +32,10 @@ class Wlang < Formula
           raylib.close()
     W
     system bin/"wlang", "check", "game.w"
+
+    # the language server answers an editor's first message
+    request = '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}'
+    reply = pipe_output("#{bin}/wlang lsp", "Content-Length: #{request.bytesize}\r\n\r\n#{request}")
+    assert_match "hoverProvider", reply
   end
 end
